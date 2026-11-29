@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Something Special For You 💖</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <!-- Confetti Library -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Poppins', sans-serif;
+      color: #fff;
+      background: radial-gradient(circle at top, #5c164e 0%, #2a0826 55%, #160417 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+      text-align: center;
+      padding: 20px;
+    }
+
+    /* Floating Hearts Background */
+    .heart-bg {
+      position: fixed;
+      bottom: -30px;
+      font-size: 20px;
+      opacity: 0.7;
+      animation: floatUp linear infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.8); opacity: 0; }
+      20% { opacity: 0.8; }
+      100% { transform: translateY(-110vh) scale(1.3); opacity: 0; }
+    }
+
+    .container {
+      width: 100%;
+      max-width: 420px;
+      z-index: 2;
+    }
+
+    .screen {
+      display: none;
+      animation: fadeIn 0.6s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1, .cursive {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.6rem;
+      margin-bottom: 12px;
+      text-shadow: 0 0 15px rgba(255, 105, 180, 0.5);
+    }
+
+    p {
+      color: #f3d6e8;
+      font-size: 1rem;
+      margin-bottom: 24px;
+    }
+
+    .gif-box {
+      width: 100%;
+      max-width: 300px;
+      height: 190px;
+      margin: 0 auto 22px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      background: rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gif-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Buttons */
+    .btn {
+      border: none;
+      padding: 14px 34px;
+      border-radius: 50px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: #fff;
+      background: linear-gradient(90deg, #ff2e7a, #d633ff);
+      box-shadow: 0 0 22px rgba(255, 46, 122, 0.6);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn:hover {
+      transform: scale(1.06);
+      box-shadow: 0 0 30px rgba(255, 46, 122, 0.9);
+    }
+
+    /* Screen 2: Reveal Cards */
+    .reveal-card {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 14px;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: all 0.3s ease;
+      font-size: 1.05rem;
+    }
+
+    .reveal-card:hover {
+      background: rgba(255, 255, 255, 0.18);
+      transform: translateY(-2px);
+    }
+
+    .reveal-card.revealed {
+      background: rgba(255, 77, 148, 0.25);
+      border-color: #ff66a3;
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.65rem;
+    }
+
+    /* Screen 3: Heartbeat Meter */
+    .percent-text {
+      font-size: 4rem;
+      font-weight: 700;
+      margin: 10px 0 18px;
+      text-shadow: 0 0 20px rgba(255, 105, 180, 0.7);
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 14px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #ff2e7a, #ff85c0);
+      border-radius: 20px;
+      transition: width 0.08s linear;
+    }
+
+    /* Screen 4: Proposal Buttons */
+    .ring {
+      font-size: 4rem;
+      margin-bottom: 10px;
+      animation: bounce 1.5s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      margin-top: 25px;
+      min-height: 60px;
+    }
+
+    .btn-no {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: none;
+    }
+
+    #teaseText {
+      margin-top: 22px;
+      font-size: 0.95rem;
+      color: #ffb3d9;
+      min-height: 24px;
+    }
+
+    /* Screen 5: Final Card */
+    .final-card {
+      background: #fff0f5;
+      color: #7a1c4b;
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .final-card h2 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.3rem;
+      margin-bottom: 12px;
+      color: #b81d62;
+    }
+
+    .final-card p {
+      color: #6b1d45;
+      margin-bottom: 10px;
+      font-size: 1rem;
+    }
+
+    .signature {
+      margin-top: 15px;
+      font-weight: 600;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- SCREEN 1: INTRO -->
+    <div id="screen1" class="screen active">
+      <div class="gif-box">
+        <img src="https://media.tenor.com/bCfpwMjfAi0AAAAM/cat-kiss.gif" alt="Cute Cat" onerror="this.style.display='none'">
+      </div>
+      <h1 id="partnerTitle">Hey Ariba</h1>
+      <p>There's something I've been wanting to ask you...</p>
+      <button class="btn" onclick="goToScreen(2)">I'm ready ✨</button>
+    </div>
+
+    <!-- SCREEN 2: REASONS -->
+    <div id="screen2" class="screen">
+      <h1>A few reasons I adore you...</h1>
+      <div class="reveal-card" onclick="revealCard(this, 0)">🎁 Tap to reveal #1</div>
+      <div class="reveal-card" onclick="revealCard(this, 1)">🎁 Tap to reveal #2</div>
+      <div class="reveal-card" onclick="revealCard(this, 2)">🎁 Tap to reveal #3</div>
+      <button id="afterRevealBtn" class="btn" style="display:none; margin-top: 15px;" onclick="startHeartbeat()">Next 💖</button>
+    </div>
+
+    <!-- SCREEN 3: HEARTBEAT METER -->
+    <div id="screen3" class="screen">
+      <h1 style="font-size: 2.2rem;">My heartbeat when I think of you</h1>
+      <div class="percent-text" id="percentText">0%</div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <p id="offCharts" class="cursive" style="font-size: 1.8rem; opacity: 0; transition: opacity 0.6s;">Off the charts 💗</p>
+      <button id="askMeBtn" class="btn" style="display:none;" onclick="goToScreen(4)">Okay, ask me 😍</button>
+    </div>
+
+    <!-- SCREEN 4: THE PROPOSAL -->
+    <div id="screen4" class="screen">
+      <div class="ring">💍</div>
+      <h1>Will you be mine forever?</h1>
+      <div class="btn-group">
+        <button class="btn" onclick="sayYes()">Yes 💖</button>
+        <button id="noBtn" class="btn btn-no" onmouseover="moveNoBtn()" ontouchstart="moveNoBtn()" onclick="moveNoBtn()">No 🙈</button>
+      </div>
+      <p id="teaseText">SAY YES 💕</p>
+    </div>
+
+    <!-- SCREEN 5: CELEBRATION -->
+    <div id="screen5" class="screen">
+      <div class="ring">💍</div>
+      <h1>You said YES!</h1>
+      <div class="final-card">
+        <div class="gif-box" style="height: 170px; margin-bottom: 16px;">
+          <img src="https://media.tenor.com/bCfpwMjfAi0AAAAM/cat-kiss.gif" alt="Happy Cat" onerror="this.style.display='none'">
+        </div>
+        <h2>You said YES! 💍</h2>
+        <p id="finalLine1"></p>
+        <p id="finalLine2"></p>
+        <p id="finalLine3"></p>
+        <p class="signature" id="senderSign"></p>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // ======= YAHAN APNA NAAM AUR MESSAGES CHANGE KAREIN =======
+    const PARTNER_NAME = "Ariba";     // Jisko bhejna hai uska naam
+    const YOUR_NAME = "Shahwaz";       // Apna naam
+    const REASONS = [
+      "Of all my favorite things,",
+      "you're the one I can't live without",
+      "Be mine forever?"
+    ];
+    // ==========================================================
+
+    document.getElementById("partnerTitle").innerText = "Hey " + PARTNER_NAME;
+    document.getElementById("finalLine1").innerText = REASONS[0];
+    document.getElementById("finalLine2").innerText = REASONS[1];
+    document.getElementById("finalLine3").innerText = REASONS[2];
+    document.getElementById("senderSign").innerText = "— " + YOUR_NAME;
+
+    // Floating hearts create karna
+    const hearts = ["❤️", "💖", "💕", "✨", "💗"];
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.className = "heart-bg";
+      heart.innerText = hearts[Math.floor(Math.random() * hearts.length)];
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+      heart.style.fontSize = (14 + Math.random() * 16) + "px";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 8000);
+    }, 450);
+
+    function goToScreen(num) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById("screen" + num).classList.add("active");
+    }
+
+    // Screen 2: Reveal logic
+    let revealedCount = 0;
+    function revealCard(el, index) {
+      if (el.classList.contains("revealed")) return;
+      el.classList.add("revealed");
+      el.innerText = REASONS[index];
+      revealedCount++;
+      if (revealedCount === 3) {
+        document.getElementById("afterRevealBtn").style.display = "inline-block";
+      }
+    }
+
+    // Screen 3: Heartbeat animation
+    function startHeartbeat() {
+      goToScreen(3);
+      let count = 0;
+      const percentEl = document.getElementById("percentText");
+      const fillEl = document.getElementById("progressFill");
+
+      const timer = setInterval(() => {
+        count += 2;
+        percentEl.innerText = count + "%";
+        fillEl.style.width = count + "%";
+        if (count >= 100) {
+          clearInterval(timer);
+          document.getElementById("offCharts").style.opacity = "1";
+          document.getElementById("askMeBtn").style.display = "inline-block";
+          confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 } });
+        }
+      }, 35);
+    }
+
+    // Screen 4: Runaway "No" button
+    const teaseMessages = [
+      "Are you sure? 🥺",
+      "Ek baar aur soch lo! 🙈",
+      "No option band hai 😜",
+      "Bas Yes daba do 💕"
+    ];
+    let teaseIdx = 0;
+
+    function moveNoBtn() {
+      const btn = document.getElementById("noBtn");
+      const maxX = window.innerWidth - btn.offsetWidth - 20;
+      const maxY = window.innerHeight - btn.offsetHeight - 20;
+      btn.style.position = "fixed";
+      btn.style.left = Math.max(10, Math.random() * maxX) + "px";
+      btn.style.top = Math.max(10, Math.random() * maxY) + "px";
+      document.getElementById("teaseText").innerText = teaseMessages[teaseIdx % teaseMessages.length];
+      teaseIdx++;
+    }
+
+    // Screen 5: Yes Celebration
+    function sayYes() {
+      goToScreen(5);
+      // Multiple confetti bursts
+      confetti({ particleCount: 120, spread: 90, origin: { y: 0.6 } });
+      setTimeout(() => confetti({ particleCount: 80, angle: 60, spread: 60, origin: { x: 0 } }), 300);
+      setTimeout(() => confetti({ particleCount: 80, angle: 120, spread: 60, origin: { x: 1 } }), 500);
+    }
+  </script>
+</body>
+</html>
